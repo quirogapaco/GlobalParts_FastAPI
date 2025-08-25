@@ -1,0 +1,33 @@
+version: "3"
+
+name: global_parts
+
+services:
+  global_parts_fastapi:
+    build:
+      context: /home/fquiroga/GlobalParts/GlobalParts_FastAPI
+    container_name: global_parts_fastapi_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - /home/fquiroga/GlobalParts/GlobalParts_FastAPI:/app
+    environment:
+      - ENV_FILE=.env
+    networks:
+      - network
+
+  global_parts_frontend:
+    build:
+      context: /home/fquiroga/GlobalParts/global-parts-frontend
+    container_name: global_parts_frontend
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://198.244.132.50:8000  
+    depends_on:
+      - global_parts_fastapi
+    networks:
+      - network
+
+networks:
+  network:
